@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, RUSHIKA! 🎉</title>
+<style>
+  :root{
+    --accent:#ff3ea5;--bg:#0b0b12;--text:#ffd6ec;--btn:#ff2e88;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background: radial-gradient(1200px 800px at 10% -20%, #1a1a2e 0%, #0b0b12 50%), #0b0b12; 
+    color:var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    overflow:hidden;
+  }
+  /* Floating balloons canvas sits behind content */
+  canvas#balloons{position:fixed; inset:0; z-index:0; pointer-events:none}
+
+  /* Center stage */
+  .stage{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:32px 16px 80px; text-align:center}
+
+  /* Big headline */
+  .headline{
+    font-size: clamp(28px, 4.5vw, 56px);
+    line-height:1.1; margin-top:18px; margin-bottom:6px; font-weight:900;
+    letter-spacing:1px; text-transform:uppercase;
+    background: linear-gradient(90deg, #ff7ad9, #ffe29f, #a0ffea, #ff7ad9);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-size: 300% 100%; animation: hueShift 6s linear infinite;
+    text-shadow: 0 0 18px rgba(255, 60, 160, .25);
+  }
+  @keyframes hueShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+  .sub{opacity:.85; margin: 0 0 12px; font-size: clamp(14px, 1.8vw, 18px)}
+
+  /* ASCII heart */
+  #heart{white-space:pre; font-size:18px; margin: 22px auto 6px; color:#ff6688; text-shadow:0 0 10px rgba(255,102,136,.35)}
+
+  /* Typewriter message */
+  #message{white-space:pre-line; min-height:110px; font-size:18px; margin-top:12px}
+
+  /* Gift button */
+  #giftBtn{display:none; margin:26px auto 0; padding:14px 22px; font-size:20px; border:none; border-radius:14px; cursor:pointer; 
+    background:var(--btn); color:white; box-shadow: 0 10px 25px rgba(255,46,136,.35);}
+  #giftBtn:hover{transform: translateY(-1px); box-shadow:0 14px 30px rgba(255,46,136,.45)}
+  #giftBtn:active{transform: translateY(0)}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+  /* Start overlay for mobile autoplay policies */
+  #start{position:fixed; inset:0; background:rgba(8,8,14,.85); display:flex; align-items:center; justify-content:center; z-index:2}
+  #start button{padding:14px 24px; font-size:18px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:#141422; color:#fff; cursor:pointer}
+  #start button:hover{background:#1c1c30}
+
+  footer{position:fixed; left:0; right:0; bottom:6px; z-index:1; text-align:center; font-size:12px; opacity:.6}
+</style>
+</head>
+<body>
+  <canvas id="balloons"></canvas>
+
+  <!-- Tap-to-start overlay (helps with audio on mobile) -->
+  <div id="start">
+    <button id="startBtn">Start the Surprise 🎉</button>
+  </div>
+
+  <div class="stage">
+    <div class="headline">Happy Birthday, <span id="herName">RUSHIKA</span>!</div>
+    <p class="sub">From your forever coder 💻❤️</p>
+    <div id="heart"></div>
+    <div id="message"></div>
+    <button id="giftBtn">🎁 Click here to see your gift</button>
+  </div>
+
+  <footer>Made with love and code</footer>
+
+  <!-- Audio (instrumental placeholder). Replace with your own MP3 if desired. -->
+  <audio id="song" preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+<script>
+  /**************** CONFIG ****************/
+  const HER_NAME = 'RUSHIKA';
+  const FLIPKART_LINK = 'https://www.flipkart.com/'; // <- paste the exact gift URL here
+  /*****************************************/
+
+  document.getElementById('herName').textContent = HER_NAME;
+
+  const heartArt = [
+    "   **     **   ",
+    "  ****   ****  ",
+    " ****** ****** ",
+    " ************* ",
+    "  ***********  ",
+    "   *********   ",
+    "    *******    ",
+    "     *****     ",
+    "      ***      ",
+    "       *       "
+  ];
+
+  const messages = [
+    `Happy Birthday, ${HER_NAME}! 🎂✨`,
+    "You are the compiler to my code,",
+    "the commit to my repo, and the main() of my life ❤️",
+    "May our love run forever without any breakpoints. 💖"
+  ];
+
+  function delay(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+  async function showHeart(){
+    const heartDiv = document.getElementById('heart');
+    heartDiv.textContent = '';
+    for (const line of heartArt){
+      heartDiv.innerHTML += `<span style="color:#ff4f8b">${line}</span>\n`;
+      await delay(160);
+    }
+  }
+
+  async function typeMessages(){
+    const msgDiv = document.getElementById('message');
+    msgDiv.innerHTML = '';
+    for (const msg of messages){
+      for (let i=0;i<msg.length;i++){
+        msgDiv.innerHTML += msg[i];
+        await delay(42);
+      }
+      msgDiv.innerHTML += "\n";
+      await delay(400);
+    }
+  }
+
+  function setupGift(){
+    const btn = document.getElementById('giftBtn');
+    btn.style.display = 'inline-block';
+    btn.style.animation = 'pulse 1.15s infinite';
+    btn.onclick = () => window.open(FLIPKART_LINK, '_blank');
+  }
+
+  // Balloons
+  const canvas = document.getElementById('balloons');
+  const ctx = canvas.getContext('2d');
+  function sizeCanvas(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  addEventListener('resize', sizeCanvas); sizeCanvas();
+
+  const N = 26;
+  const balloons = Array.from({length:N}, ()=>({
+    x: Math.random()*canvas.width,
+    y: canvas.height + Math.random()*canvas.height,
+    r: 16 + Math.random()*18,
+    speed: 0.6 + Math.random()*1.6,
+    drift: (Math.random()*0.6)+0.2,
+    hue: Math.floor(Math.random()*360)
+  }));
+
+  function drawBalloons(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (const b of balloons){
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${b.hue} 70% 60%)`;
+      ctx.fill();
+      // string
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y + b.r);
+      ctx.lineTo(b.x, b.y + b.r + 26);
+      ctx.strokeStyle = 'rgba(255,255,255,.4)';
+      ctx.stroke();
+      b.y -= b.speed;
+      b.x += Math.sin(performance.now()/900 + b.y/80)*0.3 * b.drift;
+      if (b.y < -60){ b.y = canvas.height + 60; b.x = Math.random()*canvas.width; b.hue = Math.floor(Math.random()*360); }
+    }
+    requestAnimationFrame(drawBalloons);
+  }
+
+  // Orchestrate the show
+  async function runShow(){
+    await showHeart();
+    await typeMessages();
+    setupGift();
+  }
+
+  // Audio handling (mobile-friendly)
+  const audio = document.getElementById('song');
+  async function startAudio(){ try { await audio.play(); } catch(e) { /* ignored */ } }
+
+  // Start overlay logic
+  document.getElementById('startBtn').addEventListener('click', async ()=>{
+    document.getElementById('start').style.display = 'none';
+    startAudio();
+    drawBalloons();
+    runShow();
+  });
+
+  // If user is on desktop and clicks anywhere, also start
+  document.addEventListener('keydown', (e)=>{
+    if(document.getElementById('start').style.display!=='none'){
+      document.getElementById('startBtn').click();
+    }
+  });
+</script>
+</body>
+</html>
